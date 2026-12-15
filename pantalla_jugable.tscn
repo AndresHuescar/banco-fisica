@@ -1,0 +1,237 @@
+[gd_scene format=3 uid="uid://dg68aqpndjf0h"]
+
+[ext_resource type="Script" uid="uid://4g4i33nk7acw" path="res://pantalla_jugable.gd" id="1_7s8rc"]
+[ext_resource type="Script" uid="uid://b0xxhvnb24kre" path="res://jugador.gd" id="2_c4m2f"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_q53aq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0lkk"]
+size = Vector2(1020, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d35tq"]
+size = Vector2(20, 570)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_56v23"]
+size = Vector2(20, 570)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tcyg8"]
+size = Vector2(370, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bwckd"]
+size = Vector2(120, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_da55n"]
+size = Vector2(26, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4aup3"]
+size = Vector2(44, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lkbnp"]
+size = Vector2(48, 48)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_01ehk"]
+friction = 0.6
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o651l"]
+size = Vector2(36, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndi5h"]
+size = Vector2(28, 48)
+
+[node name="PantallaJugable" type="Node2D" unique_id=75710658]
+script = ExtResource("1_7s8rc")
+
+[node name="Suelo" type="StaticBody2D" parent="." unique_id=358492898]
+position = Vector2(510, 550)
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_q53aq")
+
+[node name="Forma" type="CollisionShape2D" parent="Suelo" unique_id=1386409762]
+shape = SubResource("RectangleShape2D_u0lkk")
+
+[node name="Dibujo" type="Polygon2D" parent="Suelo" unique_id=359951412]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-510, -20, 510, -20, 510, 20, -510, 20)
+
+[node name="ParedIzquierda" type="StaticBody2D" parent="." unique_id=1247273546]
+position = Vector2(10, 285)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="ParedIzquierda" unique_id=986360500]
+shape = SubResource("RectangleShape2D_d35tq")
+
+[node name="Dibujo" type="Polygon2D" parent="ParedIzquierda" unique_id=1680548584]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-10, -285, 10, -285, 10, 285, -10, 285)
+
+[node name="ParedDerecha" type="StaticBody2D" parent="." unique_id=1419988243]
+position = Vector2(1010, 285)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="ParedDerecha" unique_id=593035472]
+shape = SubResource("RectangleShape2D_56v23")
+
+[node name="Dibujo" type="Polygon2D" parent="ParedDerecha" unique_id=2140766916]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-10, -285, 10, -285, 10, 285, -10, 285)
+
+[node name="Plataforma" type="StaticBody2D" parent="." unique_id=1117132016]
+position = Vector2(815, 455)
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_q53aq")
+
+[node name="Forma" type="CollisionShape2D" parent="Plataforma" unique_id=488485783]
+shape = SubResource("RectangleShape2D_tcyg8")
+
+[node name="Dibujo" type="Polygon2D" parent="Plataforma" unique_id=1396260218]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-185, -75, 185, -75, 185, 75, -185, 75)
+
+[node name="Rampa" type="StaticBody2D" parent="." unique_id=882869547]
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_q53aq")
+
+[node name="Forma" type="CollisionPolygon2D" parent="Rampa" unique_id=1678982806]
+polygon = PackedVector2Array(330, 530, 630, 380, 630, 530)
+
+[node name="Dibujo" type="Polygon2D" parent="Rampa" unique_id=889387722]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(330, 530, 630, 380, 630, 530)
+
+[node name="Meta" type="Area2D" parent="." unique_id=1565298723]
+position = Vector2(930, 345)
+collision_layer = 0
+collision_mask = 4
+
+[node name="Forma" type="CollisionShape2D" parent="Meta" unique_id=2052686021]
+shape = SubResource("RectangleShape2D_bwckd")
+
+[node name="Dibujo" type="Polygon2D" parent="Meta" unique_id=284421809]
+color = Color(0.35, 0.8, 0.45, 0.45)
+polygon = PackedVector2Array(-60, -35, 60, -35, 60, 35, -60, 35)
+
+[node name="TextoMeta" type="Label" parent="." unique_id=682193466]
+offset_left = 900.0
+offset_top = 290.0
+offset_right = 900.0
+offset_bottom = 290.0
+theme_override_font_sizes/font_size = 20
+text = "META"
+
+[node name="Soporte" type="StaticBody2D" parent="." unique_id=448537766]
+position = Vector2(560, 190)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Soporte" unique_id=1804424260]
+shape = SubResource("RectangleShape2D_da55n")
+
+[node name="Dibujo" type="Polygon2D" parent="Soporte" unique_id=1955175675]
+color = Color(0.36, 0.49, 0.61, 1)
+polygon = PackedVector2Array(-13, -9, 13, -9, 13, 9, -13, 9)
+
+[node name="Brazo" type="Line2D" parent="." unique_id=1038254309]
+width = 4.0
+default_color = Color(0.64, 0.7, 0.79, 1)
+
+[node name="Pendulo" type="RigidBody2D" parent="." unique_id=599462455]
+position = Vector2(560, 390)
+collision_layer = 8
+collision_mask = 4
+mass = 2.0
+can_sleep = false
+linear_damp_mode = 1
+angular_damp_mode = 1
+
+[node name="Forma" type="CollisionShape2D" parent="Pendulo" unique_id=1009941382]
+shape = SubResource("RectangleShape2D_4aup3")
+
+[node name="Dibujo" type="Polygon2D" parent="Pendulo" unique_id=1293637611]
+color = Color(0.83, 0.62, 0.93, 1)
+polygon = PackedVector2Array(-22, -22, 22, -22, 22, 22, -22, 22)
+
+[node name="ZonaGolpe" type="Area2D" parent="Pendulo" unique_id=1434723424]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Pendulo/ZonaGolpe" unique_id=2025440737]
+shape = SubResource("RectangleShape2D_lkbnp")
+
+[node name="Articulacion" type="PinJoint2D" parent="." unique_id=347001881]
+position = Vector2(560, 190)
+node_a = NodePath("../Soporte")
+node_b = NodePath("../Pendulo")
+
+[node name="Caja" type="RigidBody2D" parent="." unique_id=1658948431]
+position = Vector2(200, 512)
+collision_layer = 4
+collision_mask = 15
+physics_material_override = SubResource("PhysicsMaterial_01ehk")
+lock_rotation = true
+
+[node name="Forma" type="CollisionShape2D" parent="Caja" unique_id=1855241301]
+shape = SubResource("RectangleShape2D_o651l")
+
+[node name="Dibujo" type="Polygon2D" parent="Caja" unique_id=830590381]
+color = Color(0.96, 0.7, 0.33, 1)
+polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=1852534086]
+position = Vector2(80, 506)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("2_c4m2f")
+
+[node name="Forma" type="CollisionShape2D" parent="Jugador" unique_id=751117585]
+shape = SubResource("RectangleShape2D_ndi5h")
+
+[node name="Dibujo" type="Polygon2D" parent="Jugador" unique_id=898295978]
+color = Color(0.39, 0.79, 0.88, 1)
+polygon = PackedVector2Array(-14, -24, 14, -24, 14, 24, -14, 24)
+
+[node name="Ojo" type="Polygon2D" parent="Jugador" unique_id=1910936352]
+color = Color(0.06, 0.09, 0.13, 1)
+polygon = PackedVector2Array(2, -16, 10, -16, 10, -8, 2, -8)
+
+[node name="Titulo" type="Label" parent="." unique_id=1528315519]
+offset_left = 28.0
+offset_top = 16.0
+offset_right = 28.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 30
+text = "Lleva la caja"
+
+[node name="Ayuda" type="Label" parent="." unique_id=1432063072]
+offset_left = 28.0
+offset_top = 56.0
+offset_right = 28.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 16
+text = "← → o A / D: moverse   Espacio / W: saltar   R: reiniciar"
+
+[node name="Objetivo" type="Label" parent="." unique_id=827602547]
+offset_left = 28.0
+offset_top = 80.0
+offset_right = 28.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 16
+text = "Empuja la caja hasta la meta sin que te dé el péndulo."
+
+[node name="Tiempo" type="Label" parent="." unique_id=1375676720]
+offset_left = 860.0
+offset_top = 22.0
+offset_right = 860.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 20
+text = "Tiempo: 0.0 s"
+
+[node name="Mensaje" type="Label" parent="." unique_id=1513831935]
+offset_left = 260.0
+offset_top = 130.0
+offset_right = 760.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Meta" to="." method="_on_meta_body_entered"]
+[connection signal="body_entered" from="Pendulo/ZonaGolpe" to="." method="_on_zona_golpe_body_entered"]
